@@ -1,0 +1,820 @@
+<!DOCTYPE html><html dir="ltr" lang="en" class="scroll-smooth"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/gdb/favicon.svg"><link rel="icon" href="/gdb/favicon.svg"><link rel="canonical" href="https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/"><meta name="generator" content="Astro v7.3.8"><!-- Load Font --><style>@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/2213c1e7fbe06cc7.woff") format("woff"), url("/gdb/assets/fonts/b87f789471b4c602.ttf") format("truetype");font-display:swap;font-weight:300;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/c487dbd9c215141e.woff") format("woff"), url("/gdb/assets/fonts/bb0c016d60298234.ttf") format("truetype");font-display:swap;font-weight:400;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/0976c79a1e97c08d.woff") format("woff"), url("/gdb/assets/fonts/b3e69a4f03324880.ttf") format("truetype");font-display:swap;font-weight:500;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/3c46d5a1dde2929d.woff") format("woff"), url("/gdb/assets/fonts/0ff1dfaf1dff21d0.ttf") format("truetype");font-display:swap;font-weight:600;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/e9aa617e80052f4b.woff") format("woff"), url("/gdb/assets/fonts/d9a5ad8b8018e5de.ttf") format("truetype");font-display:swap;font-weight:700;font-style:italic;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/5056f1a50e5e7744.woff") format("woff"), url("/gdb/assets/fonts/3e4dac0d0220e48a.ttf") format("truetype");font-display:swap;font-weight:300;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/e734307f8c328338.woff") format("woff"), url("/gdb/assets/fonts/ba3036786bf88603.ttf") format("truetype");font-display:swap;font-weight:400;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/dfa89044152f7da4.woff") format("woff"), url("/gdb/assets/fonts/39aec4e7fc7cc077.ttf") format("truetype");font-display:swap;font-weight:500;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/8bbd58b325585200.woff") format("woff"), url("/gdb/assets/fonts/b33609507afd910d.ttf") format("truetype");font-display:swap;font-weight:600;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404";src:url("/gdb/assets/fonts/035035a9ddbd14aa.woff") format("woff"), url("/gdb/assets/fonts/50fcf54bf575f53f.ttf") format("truetype");font-display:swap;font-weight:700;font-style:normal;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:italic;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}@font-face{font-family:"Google Sans Code-1a30c214885cb404 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.9837%;ascent-override:96.6157%;descent-override:28.6047%;}:root{--font-google-sans-code:"Google Sans Code-1a30c214885cb404","Google Sans Code-1a30c214885cb404 fallback: Courier New",monospace;}</style><!-- General Meta Tags --><title>Cosmos Dataset Search Docker Compose Deployment Guide (Distributed) | GDB</title><meta name="title" content="Cosmos Dataset Search Docker Compose Deployment Guide (Distributed) | GDB"><meta name="description" content="面向已经有一台 GPU 训练服务器、一台普通应用服务器和一套独立 MinIO 的环境。把 React Web UI 放在应用服务器，把 visual-search API、CE1、Milvus、etcd 都留在 GPU 服务器，视频与 Milvus 对象存储都改用远程 MinIO，本机不再运行 LocalStack。..."><meta name="author" content="mfuu"><link rel="sitemap" href="/gdb/sitemap-index.xml"><!-- Enable RSS feed auto-discovery  --><!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery --><link rel="alternate" type="application/rss+xml" title="GDB" href="https://mfuu.github.io/rss.xml"><meta name="theme-color" content=""><!-- Minimal inline script to prevent FOUC - sets theme immediately --><script>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored ?? (prefersDark ? 'dark' : 'light');
+        const root = document.firstElementChild;
+        root?.setAttribute('data-theme', theme);
+        root?.classList.toggle('dark', theme === 'dark');
+        // Expose value so theme.ts can skip re-detection.
+        window.__theme = { value: theme };
+      })();
+    </script><!-- Enable Astro View Transitions for all browsers --><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/gdb/assets/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
+</style><link rel="stylesheet" href="/gdb/assets/DefaultLayout.DhpVqJ0t.css"><style>#back-to-top[data-astro-cid-vy5be4ad]{background-color:var(--background)}
+</style><style>[data-astro-transition-scope="astro-y5rtt7sr-1"] { view-transition-name: cosmos-dataset-search-docker-compose-deployment-guide-distributed; }@layer astro { ::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-y5rtt7sr-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-y5rtt7sr-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-y5rtt7sr-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-y5rtt7sr-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-y5rtt7sr-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-y5rtt7sr-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-y5rtt7sr-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-y5rtt7sr-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><header class="app-layout"><div id="top-nav-wrap" class="border-border bg-background relative flex w-full flex-wrap items-center justify-between border-b py-4 sm:py-6"><a href="/gdb/" class="py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:my-auto sm:text-2xl sm:leading-none">GDB</a><div class="flex items-center gap-1 sm:order-3 sm:gap-5"><pagefind-config base-url="/gdb/" bundle-path="/gdb/pagefind/"></pagefind-config><script type="module" src="/gdb/assets/PagefindConfig.astro_astro_type_script_index_0_lang.D-6Rhaw_.js"></script><pagefind-modal class="pagefind-modal"></pagefind-modal><button id="search-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="Search" aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%]">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+</svg></button><script type="module">function e(){let e=document.querySelector(`pagefind-modal`);e&&typeof e.open==`function`&&e.open()}document.addEventListener(`click`,t=>{t.target?.closest(`#search-btn`)&&e()});</script><button id="theme-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent relative size-12 p-4 sm:size-8" title="Toggles light &amp; dark" aria-label="auto" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+</svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z" />
+  <path d="M6.343 17.657l-1.414 1.414" />
+  <path d="M6.343 6.343l-1.414 -1.414" />
+  <path d="M17.657 6.343l1.414 -1.414" />
+  <path d="M17.657 17.657l1.414 1.414" />
+  <path d="M4 12h-2" />
+  <path d="M12 4v-2" />
+  <path d="M20 12h2" />
+  <path d="M12 20v2" />
+</svg></button><button id="menu-btn" class="focus-outline hover:[&amp;&gt;svg]:stroke-accent flex size-12 items-center justify-center p-3 sm:hidden" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="close-icon" class="hidden">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="menu-icon">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 6h16" />
+  <path d="M7 12h13" />
+  <path d="M10 18h10" />
+</svg></button></div><nav id="nav-menu" class="order-3 w-full sm:order-2 sm:flex sm:w-auto sm:ms-auto"><ul id="menu-items" class="[&amp;&gt;li&gt;a]:hover:text-accent mt-4 hidden w-44 mx-auto grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&amp;&gt;li]:h-8 [&amp;&gt;li&gt;a]:block [&amp;&gt;li&gt;a]:px-4 [&amp;&gt;li&gt;a]:py-3 [&amp;&gt;li&gt;a]:text-center [&amp;&gt;li&gt;a]:font-medium sm:[&amp;&gt;li&gt;a]:px-2 sm:[&amp;&gt;li&gt;a]:py-1"><li class="col-span-2"><a href="/gdb/posts" class="active-nav">Posts</a></li><li class="col-span-2"><a href="/gdb/tags">Tags</a></li><li class="col-span-2"><a href="/gdb/archives">Archives</a></li><li class="col-span-2"><a href="/gdb/about">About</a></li></ul></nav></div></header><script type="module">function e(){let e=document.querySelector(`#menu-btn`),t=document.querySelector(`#menu-items`),n=document.querySelector(`#menu-icon`),r=document.querySelector(`#close-icon`);if(!e||!t||!n||!r)return;let i=e.dataset.labelOpen??`Open menu`,a=e.dataset.labelClose??`Close menu`;e.addEventListener(`click`,()=>{let o=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,o?`false`:`true`),e.setAttribute(`aria-label`,o?i:a),t.classList.toggle(`hidden`),t.classList.toggle(`grid`),n.classList.toggle(`hidden`),r.classList.toggle(`hidden`)})}e(),document.addEventListener(`astro:after-swap`,e);</script><main id="main-content" class="app-layout pt-8 pb-4"><section id="back-to-top" class="invisible fixed top-0 right-0 left-0 z-9 max-w-none border-b px-0 shadow-xs" data-astro-cid-vy5be4ad><div class="max-w-app mx-auto flex w-full items-center justify-between px-4" data-astro-cid-vy5be4ad><div class="min-width-0 my-2 flex flex-col" data-astro-cid-vy5be4ad><a class="text-sm font-bold hover:underline" href="#top" data-astro-cid-vy5be4ad>Cosmos Dataset Search Docker Compose Deployment Guide (Distributed)</a><div class="text-muted-foreground flex items-center gap-x-2 flex-wrap" title="2026-12-04 16:48:45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-5">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+  <path d="M16 3v4" />
+  <path d="M8 3v4" />
+  <path d="M4 11h16" />
+  <path d="M7 14h.013" />
+  <path d="M10.01 14h.005" />
+  <path d="M13.01 14h.005" />
+  <path d="M16.015 14h.005" />
+  <path d="M13.015 17h.005" />
+  <path d="M7.01 17h.005" />
+  <path d="M10.01 17h.005" />
+</svg><time class="text-sm">Dec 4, 2026</time></div></div><a href="#top" class="hidden sm:block text-xs hover:underline text-nowrap" data-astro-cid-vy5be4ad>Back to top</a></div></section><script>
+  function detectedBackToTopVisible() {
+    document.addEventListener('scroll', () => {
+      if (!document) return;
+
+      const rect = document.getElementById('top-nav-wrap').getBoundingClientRect();
+      const backToTop = document.getElementById('back-to-top');
+
+      if (!backToTop) return;
+
+      if (rect.top + rect.height < -50) {
+        backToTop.classList.remove('invisible');
+      } else {
+        backToTop.classList.add('invisible');
+      }
+    });
+  }
+  detectedBackToTopVisible();
+</script><div data-pagefind-body><h1 data-astro-transition-scope="astro-y5rtt7sr-1" class="text-accent inline-block text-2xl font-bold sm:text-3xl">Cosmos Dataset Search Docker Compose Deployment Guide (Distributed)</h1><div class="my-2 flex items-center gap-2"><div class="text-muted-foreground flex items-center gap-x-2" title="2026-12-04 16:48:45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-5">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+  <path d="M16 3v4" />
+  <path d="M8 3v4" />
+  <path d="M4 11h16" />
+  <path d="M7 14h.013" />
+  <path d="M10.01 14h.005" />
+  <path d="M13.01 14h.005" />
+  <path d="M16.015 14h.005" />
+  <path d="M13.015 17h.005" />
+  <path d="M7.01 17h.005" />
+  <path d="M10.01 17h.005" />
+</svg><time class="text-sm sm:text-base">Dec 4, 2026</time></div></div><article id="article" class="app-prose max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg) mt-8 w-full"><p>面向已经有一台 GPU 训练服务器、一台普通应用服务器和一套独立 MinIO 的环境。把 React Web UI 放在应用服务器，把 <code>visual-search</code> API、CE1、Milvus、etcd 都留在 GPU 服务器，视频与 Milvus 对象存储都改用远程 MinIO，本机不再运行 LocalStack。</p>
+<blockquote>
+<p>适用版本：<a href="https://github.com/mfuu/cosmos-dataset-search">本仓库</a> <code>deploy</code> 分支（基于 v1.2.0 API，调整 Docker Compose 配置，新增 React Web UI）</p>
+</blockquote>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%88%86%E5%B7%A5">架构与分工</a></li>
+<li><a href="#%E7%A1%AC%E4%BB%B6%E8%A6%81%E6%B1%82">硬件要求</a></li>
+<li><a href="#%E8%B7%AF%E5%BE%84%E7%BA%A6%E5%AE%9A">路径约定</a></li>
+<li><a href="#%E9%98%B6%E6%AE%B5-aGPU-%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE">阶段 A：GPU 服务器配置</a></li>
+<li><a href="#%E9%98%B6%E6%AE%B5-bUI-%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%85%8D%E7%BD%AE">阶段 B：UI 服务器配置</a></li>
+<li><a href="#%E9%98%B6%E6%AE%B5-c%E5%90%AF%E5%8A%A8%E6%9C%8D%E5%8A%A1">阶段 C：启动服务</a></li>
+<li><a href="#%E9%98%B6%E6%AE%B5-d%E5%88%9D%E5%A7%8B%E5%8C%96%E9%9B%86%E5%90%88%E4%B8%8E%E8%A7%86%E9%A2%91%E5%AF%BC%E5%85%A5">阶段 D：初始化集合与视频导入</a></li>
+<li><a href="#%E6%97%A5%E5%B8%B8%E8%BF%90%E7%BB%B4">日常运维</a></li>
+</ul>
+<h2 id="架构与分工">架构与分工</h2>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>运行的服务</th>
+<th>对外端口</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI 服务器</td>
+<td><code>visual-search-ui:local</code></td>
+<td><code>8080</code></td>
+<td>纯静态网页 + 反向代理，不需要 GPU</td>
+</tr>
+<tr>
+<td>GPU 服务器</td>
+<td><code>visual-search</code>、<code>cosmos-embed</code>、<code>milvus</code>、<code>milvus-etcd</code></td>
+<td><code>8888</code>（API）、<code>9000</code>（CE1）、<code>19530</code> / <code>9091</code>（Milvus）</td>
+<td>只有 <code>8888</code> 需要对 A 机开放；其余端口容器网络内部使用</td>
+</tr>
+<tr>
+<td>对象存储</td>
+<td>MinIO</td>
+<td><code>9000</code> 或 <code>443</code></td>
+<td>视频原件与 Milvus 对象存储都在这台机器上</td>
+</tr>
+</tbody>
+</table>
+<p>请求流向：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>浏览器 ── 网页 + /api/ ──&gt; UI 服务器:8080</span></span>
+<span class="line"><span>                          │</span></span>
+<span class="line"><span>                          └─转发──&gt; GPU 服务器:8888</span></span>
+<span class="line"><span>                                          ├─Docker ──&gt; CE1:8000 (生成向量)</span></span>
+<span class="line"><span>                                          ├─Docker ──&gt; Milvus:19530 (存/查向量)</span></span>
+<span class="line"><span>                                          └─签名 ────────&gt; C:MinIO (生成 asset_url)</span></span>
+<span class="line"><span>浏览器 ───────────────── 直接播放 asset_url ──&gt; C:MinIO</span></span>
+<span class="line"><span>GPU 服务器 CE1 ───────── 用入库时的预签名链接读视频 ──&gt; C:MinIO</span></span></code></pre>
+<blockquote>
+<p>注意：查询时也会用到 GPU：文本/视频 query 仍要经 CE1 转成向量，Milvus 在 GPU 索引上检索。</p>
+</blockquote>
+<h2 id="硬件要求">硬件要求</h2>
+<h3 id="gpu-服务器">GPU 服务器</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>最低</th>
+<th>推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>8 核</td>
+<td>16 核</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>32 GB</td>
+<td>64 GB</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA Ampere+，16 GB 显存，支持 NVDEC</td>
+<td>L4 / L40S / A100 / H100，24 GB+</td>
+</tr>
+<tr>
+<td>磁盘</td>
+<td>100 GB 可用</td>
+<td>200 GB+ SSD（模型与缓存；向量数据放 MinIO）</td>
+</tr>
+</tbody>
+</table>
+<p>视频解码走 NVDEC 硬解，没有 CPU 回退，没有 NVIDIA GPU 无法运行。<code>visual-search</code> 本身是 CPU 服务，但和 CE1 / Milvus 同机可以避免跨机调用 GPU 服务。</p>
+<h2 id="路径约定">路径约定</h2>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> CDS_ROOT</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$HOME</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/cds"</span></span></code></pre>
+<h2 id="阶段-agpu-服务器配置">阶段 A：GPU 服务器配置</h2>
+<h3 id="基础配置">基础配置</h3>
+<h4 id="1-系统包与-docker">1. 系统包与 Docker</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> install</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -y</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> git</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> git-lfs</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ffmpeg</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> python3.10</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> python3.10-venv</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> build-essential</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsSL</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> https://get.docker.com</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> sh</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> usermod</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -aG</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> $USER</span></span></code></pre>
+<h4 id="2-nvidia-container-toolkit">2. NVIDIA Container Toolkit</h4>
+<p>已安装可跳过</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt-get</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> update</span><span style="--shiki-light:#212121;--shiki-dark:#ABB2BF"> &amp;&amp;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt-get</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> install</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -y</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --no-install-recommends</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ca-certificates</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> gnupg2</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsSL</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> https://nvidia.github.io/libnvidia-container/gpgkey</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">  |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> gpg</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --dearmor</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -o</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#212121;--shiki-dark:#ABB2BF">  &amp;&amp;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -s</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -L</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">  |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sed</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">  |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> tee</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> /etc/apt/sources.list.d/nvidia-container-toolkit.list</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt-get</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> update</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> NVIDIA_CONTAINER_TOOLKIT_VERSION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">1</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">20</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">0-1</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt-get</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> install</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -y</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">    nvidia-container-toolkit=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">${</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">NVIDIA_CONTAINER_TOOLKIT_VERSION</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">} </span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2">\</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">    nvidia-container-toolkit-base=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">${</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">NVIDIA_CONTAINER_TOOLKIT_VERSION</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">} </span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2">\</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">    libnvidia-container-tools=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">${</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">NVIDIA_CONTAINER_TOOLKIT_VERSION</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">} </span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2">\</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">    libnvidia-container1=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">${</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">NVIDIA_CONTAINER_TOOLKIT_VERSION</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> nvidia-ctk</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> runtime</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> configure</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --runtime=docker</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> systemctl</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> restart</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span></span></code></pre>
+<h4 id="3-uv">3. UV</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -LsSf</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> https://astral.sh/uv/install.sh</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sh</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">source</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$HOME</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/.local/bin/env"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">uv</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --version</span></span></code></pre>
+<h4 id="4-目录与-hosts-解析">4. 目录与 hosts 解析</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">mkdir</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -p</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">/{data,models,source,backups}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># 让宿主机能解析 Compose 网络内的容器名（主机侧脚本用得到）</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">grep</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -q</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> ' milvus'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> /etc/hosts</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> ||</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">  echo</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '127.0.0.1 milvus cosmos-embed visual-search'</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> tee</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -a</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> /etc/hosts</span></span></code></pre>
+<h4 id="5-代理环境如适用">5. 代理环境（如适用）</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">echo</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'export NO_PROXY=localhost,127.0.0.1,milvus,cosmos-embed,visual-search'</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;&gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ~/.bashrc</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">echo</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'export no_proxy=$NO_PROXY'</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;&gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ~/.bashrc</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">source</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ~/.bashrc</span></span></code></pre>
+<blockquote>
+<p>如果访问 MinIO 必须经过代理，不要把 <code>&lt;C地址&gt;</code> 的域名写进 <code>NO_PROXY</code>；如果走内网直连，则要加进去。</p>
+</blockquote>
+<h4 id="6-阶段验收">6. 阶段验收</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --version</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> version</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">nvidia-smi</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">uv</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --version</span></span></code></pre>
+<h3 id="代码与环境配置">代码与环境配置</h3>
+<h4 id="1-获取代码">1. 获取代码</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">git</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> clone</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> https://github.com/mfuu/cosmos-dataset-search.git</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">git</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> switch</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -c</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> deploy</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --track</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> origin/deploy</span></span></code></pre>
+<h4 id="2-安装-python-环境与-cds-cli">2. 安装 Python 环境与 CDS CLI</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> UV_INDEX_URL</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">https</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">://</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">mirrors</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">aliyun</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">com</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">/</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">pypi</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">/</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">simple</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> UV_DEFAULT_INDEX</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">https</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">://</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">mirrors</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">aliyun</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">com</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">/</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">pypi</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">/</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">simple</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">make</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> install</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> PYTHON=python3.10</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">source</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> .venv/bin/activate</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cds</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --help</span></span></code></pre>
+<h4 id="3-配置-env">3. 配置 <code>.env</code></h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cp</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> .env.example</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> .env</span></span></code></pre>
+<p>按 <code>$CDS_ROOT</code> 的实际值核对以下项（示例以 <code>/home/cosmos/cds</code> 为例）：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">DATA_DIR</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">/home/cosmos/cds/data</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># minio 访问凭证</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">AWS_ACCESS_KEY_ID</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_AK&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">AWS_SECRET_ACCESS_KEY</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_SK&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">AWS_DEFAULT_REGION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_REGION&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">AWS_REGION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_REGION&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">AWS_ENDPOINT_URL</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_地址&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># Milvus 容器用自己的凭证访问 MinIO</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">MINIO_ACCESS_KEY_ID</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_AK&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">MINIO_SECRET_ACCESS_KEY</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_SK&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">COSMOS_EMBED_MODEL_HOST_PATH</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">/home/cosmos/cds/models/cosmos-embed1</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># CE1 读外部 MinIO 的放行策略</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">COSMOS_EMBED_PRESIGNED_URL_ALLOWED_HOSTS</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">COSMOS_EMBED_PRESIGNED_URL_ALLOWED_HTTP_ORIGINS</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">COSMOS_EMBED_PRESIGNED_URL_ENDPOINT_URL</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">&lt;MinIO_地址&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">VISUAL_SEARCH_IMAGE</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#98C379">visual-search:local</span></span></code></pre>
+<p>CE1 填写规则：</p>
+<ul>
+<li><code>&lt;MinIO_地址&gt;</code> 是 <code>https://...</code> → <code>ALLOWED_HOSTS</code> 留空，<code>ENDPOINT_URL=&lt;MinIO_地址&gt;</code>。</li>
+<li><code>&lt;MinIO_地址&gt;</code> 是 <code>http://...</code> → <code>ALLOWED_HTTP_ORIGINS=&lt;MinIO_地址&gt;</code>，<code>ALLOWED_HOSTS</code> 留空，<code>ENDPOINT_URL=&lt;MinIO_地址&gt;</code>。</li>
+</ul>
+<h4 id="4-去掉-ngc-订阅限制">4. 去掉 NGC 订阅限制</h4>
+<p><code>validate-env</code> 服务仍会强制要求 <code>NVIDIA_API_KEY</code> 和 <code>docker login nvcr.io</code>。没有订阅时生成无 NGC 校验的副本，并让 Compose 使用它：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cp</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> deploy/standalone/scripts/validate_env.sh</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">  deploy/standalone/scripts/validate_env.no-ngc.sh</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> -</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'PY'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">from pathlib import Path</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p = Path("deploy/standalone/scripts/validate_env.no-ngc.sh")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s = p.read_text()</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">chunks = [</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "check_required NVIDIA_API_KEY\n",</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    'check_not_placeholder NVIDIA_API_KEY "&lt;your_api_key&gt;"\n'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    'log_info "NVIDIA_API_KEY detected: $(mask_secret "$NVIDIA_API_KEY")"\n',</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    'check_docker_login "nvcr.io"\n',</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">]</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">for chunk in chunks:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    if chunk not in s:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        raise SystemExit(f"expected line not found: {chunk!r}")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    s = s.replace(chunk, "")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p.write_text(s)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p = Path("deploy/standalone/docker-compose.build.yml")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s = p.read_text()</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">old = 'command: ["/workspace/scripts/validate_env.sh"]'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">new = 'command: ["/workspace/scripts/validate_env.no-ngc.sh"]'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">if old not in s:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    raise SystemExit("validate-env command not found")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p.write_text(s.replace(old, new))</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">PY</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">chmod</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> +x</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> deploy/standalone/scripts/validate_env.no-ngc.sh</span></span></code></pre>
+<h4 id="5-把-milvus-的对象存储指向远程-minio">5. 把 Milvus 的对象存储指向远程 MinIO</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cp</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> milvus_localstack.yaml</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> milvus_external_minio.yaml</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> -</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'PY'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">from pathlib import Path</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p = Path("milvus_external_minio.yaml")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s = p.read_text()</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">old = """  address: localstack</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  port: 4566</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  accessKeyID: test</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  secretAccessKey: test</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  useSSL: false</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  bucketName: cosmos-test-bucket</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  region: us-east-1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"""</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">new = """  address: &lt;MINIO_HOST&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  port: &lt;MINIO_PORT&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  accessKeyID: &lt;AK&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  secretAccessKey: &lt;SK&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  useSSL: true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  bucketName: &lt;MILVUS_BUCKET&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  region: &lt;REGION&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"""</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">if old not in s:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    raise SystemExit("minio block not found in milvus_external_minio.yaml")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p.write_text(s.replace(old, new))</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">PY</span></span></code></pre>
+<p><code>address</code> 不要带 <code>http://</code>；HTTP 用 <code>port: 9000</code> + <code>useSSL: false</code>，HTTPS 用 <code>port: 443</code> + <code>useSSL: true</code>。</p>
+<h4 id="6-去掉-localstack-依赖">6. 去掉 LocalStack 依赖</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> -</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'PY'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">from pathlib import Path</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p = Path("docker-compose.build.yml")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s = p.read_text()</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">repls = [</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    ("      localstack:\n        condition: service_healthy\n", ""),</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    ("./milvus_localstack.yaml:/milvus/configs/milvus.yaml",</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">     "./milvus_external_minio.yaml:/milvus/configs/milvus.yaml"),</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">]</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">for old, new in repls:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    if old not in s:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        raise SystemExit(f"expected text not found: {old!r}")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    s = s.replace(old, new)</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p.write_text(s)</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">PY</span></span></code></pre>
+<h4 id="7-gpu-overlay">7. GPU overlay</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> GPU_ID</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"${</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">GPU_ID</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">:-</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">0</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">}"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> -</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'PY'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">import os</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">import re</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">from pathlib import Path</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p = Path("docker-compose.gpu.yml")</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s = p.read_text()</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">gpu = os.environ.get("GPU_ID", "0")</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s, n1 = re.subn(r"(COSMOS_EMBED_DEVICE=cuda:)\d+", rf"\g&lt;1&gt;{gpu}", s)</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">s, n2 = re.subn(r"(CUDA_VISIBLE_DEVICES=)\d+", rf"\g&lt;1&gt;{gpu}", s)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">p.write_text(s)</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">PY</span></span></code></pre>
+<p>确认结果</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">grep</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -E</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'COSMOS_EMBED_DEVICE|CUDA_VISIBLE_DEVICES'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.gpu.yml</span></span></code></pre>
+<h4 id="8-hf-缓存-overlay">8. HF 缓存 overlay</h4>
+<p>CE1 加载 Q-Former 时会调用 <code>BertConfig.from_pretrained("bert-base-uncased")</code>，需要提前准备最小配置（只要 <code>config.json</code>，不需要权重）：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> -</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'PY'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">import json, os, pathlib</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">config = {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "architectures": ["BertForMaskedLM"],</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "attention_probs_dropout_prob": 0.1,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "classifier_dropout": None,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "hidden_act": "gelu",</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "hidden_dropout_prob": 0.1,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "hidden_size": 768,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "initializer_range": 0.02,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "intermediate_size": 3072,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "layer_norm_eps": 1e-12,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "max_position_embeddings": 512,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "model_type": "bert",</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "num_attention_heads": 12,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "num_hidden_layers": 12,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "pad_token_id": 0,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "position_embedding_type": "absolute",</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "type_vocab_size": 2,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "use_cache": True,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "vocab_size": 30522,</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">}</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">revision = "0000000000000000000000000000000000000000"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">root = pathlib.Path(os.environ["CDS_ROOT"]) / "cache" / "hub"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">for repo in ("bert-base-uncased", "bert-base-cased"):</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    base = root / f"models--{repo}"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    (base / "refs").mkdir(parents=True, exist_ok=True)</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    (base / "refs" / "main").write_text(revision)</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    snapshot = base / "snapshots" / revision</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    snapshot.mkdir(parents=True, exist_ok=True)</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    (snapshot / "config.json").write_text(json.dumps(config))</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">PY</span></span></code></pre>
+<p>创建 <code>docker-compose.ce1-hf-cache.yml</code>：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cat</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.ce1-hf-cache.yml</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">EOF</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">services:</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">  cosmos-embed:</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">    volumes:</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">      - type: bind</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">        source: </span><span style="--shiki-light:#2B5581;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">/cache/hub</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">        target: /home/appuser/.cache/huggingface/hub</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">        read_only: true</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">EOF</span></span></code></pre>
+<h4 id="9-校验配置">9. 校验配置</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.build.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.gpu.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.ce1-hf-cache.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">  config</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --quiet</span></span></code></pre>
+<p>无输出即配置正确。</p>
+<h3 id="模型与镜像">模型与镜像</h3>
+<h4 id="1-模型">1. 模型</h4>
+<p>下载模型</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">make</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> download-ce1-model</span></span></code></pre>
+<p>验证</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -m</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> src.cosmos_embed_oss.model_integrity</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/models/cosmos-embed1"</span></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># 输出 Verified nvidia/Cosmos-Embed1-224p@787e0b...</span></span></code></pre>
+<h4 id="2-镜像">2. 镜像</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">make</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> build-python-base</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> build-cosmos-embed-oss-pytorch</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> build-visual-search</span></span></code></pre>
+<h2 id="阶段-bui-服务器配置">阶段 B：UI 服务器配置</h2>
+<h3 id="基础配置-1">基础配置</h3>
+<h4 id="1-系统包与-docker-1">1. 系统包与 Docker</h4>
+<p>只跑网页容器，不需要 GPU、Python 环境和模型：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> apt</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> install</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -y</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> git</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsSL</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> https://get.docker.com</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> sh</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> usermod</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -aG</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> $USER</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">mkdir</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -p</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span></span></code></pre>
+<h4 id="2-阶段验收">2. 阶段验收</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --version</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> version</span></span></code></pre>
+<h2 id="阶段-c启动服务">阶段 C：启动服务</h2>
+<h3 id="gpu-服务器启动">GPU 服务器启动</h3>
+<h4 id="1-启动服务">1. 启动服务</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/source/cosmos-dataset-search/deploy/standalone"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.build.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.gpu.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.ce1-hf-cache.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">  up</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -d</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --remove-orphans</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  --scale</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> localstack=</span><span style="--shiki-light:#1976D2;--shiki-dark:#D19A66">0</span></span></code></pre>
+<p><code>--scale localstack=0</code> 表示这台机器<strong>不创建</strong> LocalStack 容器；<code>visual-search</code>、<code>cosmos-embed</code>、<code>milvus</code>、<code>milvus-etcd</code> 正常启动。</p>
+<h4 id="2-健康检查">2. 健康检查</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://127.0.0.1:8888/health</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://127.0.0.1:8888/v1/pipelines</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://127.0.0.1:9000/v1/health/ready</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://127.0.0.1:9091/healthz</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ps</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --format</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '{{.Names}}'</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> sort</span></span>
+<span class="line"><span style="--shiki-light:#C2C3C5;--shiki-light-font-style:inherit;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># 应看到 visual-search / cosmos-embed / milvus / milvus-etcd，不应看到 localstack</span></span></code></pre>
+<p>第一次 CE1 加载模型大约需要 1–2 分钟。</p>
+<h3 id="ui-服务器启动">UI 服务器启动</h3>
+<h4 id="1-nginx-配置">1. nginx 配置</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cat</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/ui-nginx.conf"</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'EOF'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">worker_processes 1;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">events { worker_connections 1024; }</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">http {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    include /etc/nginx/mime.types;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    default_type application/octet-stream;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    sendfile on;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    server {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        listen 8080;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        root /usr/share/nginx/html;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        index index.html;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        location /dataset-search/ {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            try_files $uri $uri/ /dataset-search/index.html;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        location /api/ {</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            rewrite ^/api/(.*)$ /v1/$1 break;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_pass http://&lt;GPU服务器IP&gt;:8888;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_http_version 1.1;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_set_header Host $host;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_set_header X-Real-IP $remote_addr;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_connect_timeout 10s;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_send_timeout 600s;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            proxy_read_timeout 600s;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">            client_max_body_size 100m;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">        location = / { return 302 /dataset-search/; }</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    }</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">}</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">EOF</span></span></code></pre>
+<h4 id="2-compose-文件">2. Compose 文件</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cat</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/docker-compose.ui.yml"</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'EOF'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">services:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  visual-search-ui:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    image: visual-search-ui:local</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    container_name: visual-search-ui</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    restart: unless-stopped</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    ports:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">      - "8080:8080"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    volumes:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">      - ./ui-nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">EOF</span></span></code></pre>
+<h4 id="3-启动与验收">3. 启动与验收</h4>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">cd</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CDS_ROOT</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.ui.yml</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> up</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -d</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://127.0.0.1:8080/dataset-search</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://127.0.0.1:8080/api/pipelines</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> http://</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">GPU服务器I</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">P</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">:8888/health</span></span></code></pre>
+<h2 id="阶段-d初始化集合与视频导入">阶段 D：初始化集合与视频导入</h2>
+<p>以下操作在 GPU 服务器上执行。</p>
+<h3 id="1-创建集合">1. 创建集合</h3>
+<blockquote>
+<p>集合的 <code>tags</code> 若为空，检索结果的 <code>asset_url</code> 会全是 <code>null</code>，网页没有缩略图，也无法「用此结果检索」。创建时必须带 <code>storage-template</code>。</p>
+</blockquote>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">COLLECTION_NAME</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"cds_test"</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">VIDEO_BUCKET</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"cds_videos"</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">PAYLOAD</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">$(</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">COLLECTION_NAME</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$COLLECTION_NAME</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> VIDEO_BUCKET</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$VIDEO_BUCKET</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -c</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">import json, os</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">bucket = os.environ["VIDEO_BUCKET"]</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">print(json.dumps({</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "pipeline": "cosmos_video_search_milvus",</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "name": os.environ["COLLECTION_NAME"],</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">    "tags": {"storage-template": "s3://" + bucket + "/videos/{{filename}}"},</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">}))</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">)</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">RESP</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">$(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -X</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> POST</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">  http://127.0.0.1:8888/v1/collections</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -H</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'Content-Type: application/json'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -d</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$PAYLOAD</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">)</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">CID</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">$(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">echo</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$RESP</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -c</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'import sys,json; print(json.load(sys.stdin)["collection"]["id"])'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">)</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2">echo</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "CID=</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CID</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span></span></code></pre>
+<p>若集合已存在但 <code>tags</code> 为空，补配即可（不用重建索引）：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -X</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> PATCH</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  "http://127.0.0.1:8888/v1/collections/</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CID</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -H</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'Content-Type: application/json'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -d</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '{"tags":{"storage-template":"s3://&lt;VIDEO_BUCKET&gt;/videos/{{filename}}"}}'</span></span></code></pre>
+<p><code>{{filename}}</code> 必须原样保留；PATCH 会整体替换 <code>tags</code>，其他 tag 要一并写进去。</p>
+<h3 id="2-配置-cds-cli-并入库">2. 配置 CDS CLI 并入库</h3>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">mkdir</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -p</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ~/.config/cds</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cat</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ~/.config/cds/config</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &lt;&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">'EOF'</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">[default]</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">api_endpoint = http://127.0.0.1:8888</span></span>
+<span class="line"><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">EOF</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> AWS_ACCESS_KEY_ID</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">AK</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> AWS_SECRET_ACCESS_KEY</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">SK</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> AWS_DEFAULT_REGION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">REGION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> AWS_REGION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">REGION</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> AWS_ENDPOINT_URL</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">C地址</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#C678DD">export</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> NO_PROXY</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">localhost</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">,</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">127</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">0</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">0</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">.</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75">1</span><span style="--shiki-light:#24292EFF;--shiki-dark:#E06C75"> no_proxy</span><span style="--shiki-light:#D32F2F;--shiki-dark:#56B6C2">=</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$NO_PROXY</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">ray</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> stop</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --all</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> &gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">/dev/null</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> 2&gt;&amp;1</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF"> ||</span><span style="--shiki-light:#6F42C1;--shiki-dark:#56B6C2"> true</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">cds</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> ingest</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> files</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> s3://</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&lt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">VIDEO_BUCKE</span><span style="--shiki-light:#24292EFF;--shiki-dark:#ABB2BF">T</span><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">&gt;</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">/videos/</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  --collection-id</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> "</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CID</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">"</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --extensions</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> mp4</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  --batch-size</span><span style="--shiki-light:#1976D2;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --num-workers</span><span style="--shiki-light:#1976D2;--shiki-dark:#D19A66"> 1</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --timeout</span><span style="--shiki-light:#1976D2;--shiki-dark:#D19A66"> 300</span></span></code></pre>
+<blockquote>
+<p><code>--timeout</code> 默认 60 秒，视频导入经常不够，会抛 <code>ray.util.queue.Empty</code>；调到 300（服务端上限 600）。</p>
+</blockquote>
+<h3 id="4-检索验证">4. 检索验证</h3>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">curl</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -fsS</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --noproxy</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '*'</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -X</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> POST</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#98C379">  "http://127.0.0.1:8888/v1/collections/</span><span style="--shiki-light:#22863A;--shiki-dark:#E06C75">$CID</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379">/search"</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -H</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> 'Content-Type: application/json'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -d</span><span style="--shiki-light:#22863A;--shiki-dark:#98C379"> '{"query":{"text":"walking"},"top_k":5,"generate_asset_url":true}'</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#D32F2F;--shiki-dark:#ABB2BF">  |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF"> python3</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -m</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> json.tool</span></span></code></pre>
+<p>检查 <code>retrievals</code> 中的 <code>asset_url</code> 是 <code>http://...</code> / <code>https://...</code>，域名是 <code>&lt;C地址&gt;</code>，而不是 <code>null</code> 或 <code>localhost:4566</code>。</p>
+<blockquote>
+<p><code>total_documents_count</code> 有时显示 0，那是 Milvus <code>num_entities</code> 刷新延迟，不是写入失败。
+输入任意文本都会返回 top-k 个最近邻：系统用 Milvus 内积，没有相关性阈值，这是正常行为。</p>
+</blockquote>
+<h2 id="日常运维">日常运维</h2>
+<p>GPU 服务器（重启 API + GPU 服务，不启 LocalStack）：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.build.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.gpu.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66">  -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.ce1-hf-cache.yml</span><span style="--shiki-light:#24292EFF;--shiki-dark:#56B6C2"> \</span></span>
+<span class="line"><span style="--shiki-light:#2B5581;--shiki-dark:#98C379">  up</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -d</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --remove-orphans</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> --scale</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> localstack=</span><span style="--shiki-light:#1976D2;--shiki-dark:#D19A66">0</span></span></code></pre>
+<p>UI 服务器（重启 UI）：</p>
+<pre class="astro-code astro-code-themes min-light one-dark-pro" style="--shiki-light:#24292eff;--shiki-dark:#abb2bf;--shiki-light-bg:#ffffff;--shiki-dark-bg:#282c34; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#61AFEF">sudo</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> compose</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -f</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> docker-compose.ui.yml</span><span style="--shiki-light:#2B5581;--shiki-dark:#98C379"> up</span><span style="--shiki-light:#2B5581;--shiki-dark:#D19A66"> -d</span></span></code></pre>
+<p>改 UI 代理目标只改 <code>$CDS_ROOT/ui-nginx.conf</code>，然后重启 Docker；不需要重建镜像。</p>
+</article><hr class="my-8 border-dashed"><ul class="flex items-center flex-wrap gap-3 mt-4 mb-8"><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/nvidia/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 9l14 0" />
+  <path d="M5 15l14 0" />
+  <path d="M11 4l-4 16" />
+  <path d="M17 4l-4 16" />
+</svg>nvidia</a></li><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/cosmos/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 9l14 0" />
+  <path d="M5 15l14 0" />
+  <path d="M11 4l-4 16" />
+  <path d="M17 4l-4 16" />
+</svg>cosmos</a></li></ul><div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start"><span class="italic">Share this post on:</span><div class="text-center"><a href="https://wa.me/?text=https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/" title="Share this post via WhatsApp" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+</svg><span class="sr-only">Share this post via WhatsApp</span></a><a href="https://www.facebook.com/sharer.php?u=https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/" title="Share this post on Facebook" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+</svg><span class="sr-only">Share this post on Facebook</span></a><a href="https://x.com/intent/post?url=https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/" title="Share this post on X" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+</svg><span class="sr-only">Share this post on X</span></a><a href="https://t.me/share/url?url=https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/" title="Share this post via Telegram" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" />
+</svg><span class="sr-only">Share this post via Telegram</span></a><a href="https://pinterest.com/pin/create/button/?url=https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/" title="Share this post on Pinterest" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M8 20l4 -9" />
+  <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+</svg><span class="sr-only">Share this post on Pinterest</span></a><a href="mailto:?subject=See%20this%20post&amp;body=https://mfuu.github.io/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed/" title="Share this post via email" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+  <path d="M3 7l9 6l9 -6" />
+</svg><span class="sr-only">Share this post via email</span></a></div></div><hr class="my-6 border-dashed"><!-- Previous/Next Post Buttons --><div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2"><a href="/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidestandalone" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"><div><span>Next Post</span><div class="text-accent/85 text-sm">Cosmos Dataset Search Docker Compose Deployment Guide (Standalone)</div></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block flex-none rtl:rotate-180">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 6l6 6l-6 6" />
+</svg></a></div><div id="giscusContainer" class="mt-6"></div><script data-astro-rerun>(function(){const src = "https://giscus.app/client.js";
+const enable = true;
+const repo = "mfuu/gdb";
+const mapping = "number";
+const emitMetadata = 0;
+const inputPosition = "bottom";
+const reactionsEnabled = 1;
+const lang = "zh-CN";
+const loading = "lazy";
+const lightTheme = "light";
+const darkTheme = "dark_dimmed";
+const term = 21;
+
+  (function () {
+    const container = document.getElementById('giscusContainer');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    const currentTheme = localStorage.getItem('theme');
+    const browserTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+    const theme = currentTheme || browserTheme;
+
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.setAttribute('data-repo', repo);
+    script.setAttribute('data-mapping', mapping);
+    script.setAttribute('data-term', term);
+    script.setAttribute('data-reactions-enabled', reactionsEnabled);
+    script.setAttribute('data-emit-metadata', emitMetadata);
+    script.setAttribute('data-input-position', inputPosition);
+    script.setAttribute('data-lang', lang);
+    script.setAttribute('data-loading', loading);
+    script.setAttribute('data-theme', theme === 'dark' ? darkTheme : lightTheme);
+    script.setAttribute('crossorigin', 'anonymous');
+
+    container.appendChild(script);
+  })();
+})();</script></div></main><footer class="app-layout mt-auto"><div class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"><div class="flex items-center gap-2"><div class="flex-wrap justify-center gap-1"><a href="https://github.com/mfuu/gdb" title="GDB on Github" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg><span class="sr-only">GDB on Github</span></a></div><a href="/gdb/rss.xml" aria-label="RSS Feed" title="RSS Feed" class="group inline-flex items-center gap-1 hover:text-accent focus-outline hover:text-accent p-1 transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 stroke-current">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg></a></div><div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"><span>Copyright &#169; 2026</span><span class="hidden sm:inline">&nbsp;|&nbsp;</span><span>All rights reserved.</span></div></div></footer><script src="/gdb/toggle-theme.js"></script></body></html><script data-astro-rerun>
+  function createProgressBar() {
+    const progressContainer = document.createElement('div');
+    progressContainer.className = 'progress-container fixed top-0 z-10 h-1 w-full bg-background';
+
+    const progressBar = document.createElement('div');
+    progressBar.className = 'progress-bar h-1 w-0 bg-accent';
+    progressBar.id = 'myBar';
+
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+  createProgressBar();
+
+  function updateScrollProgress() {
+    document.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      if (document) {
+        const myBar = document.getElementById('myBar');
+        if (myBar) {
+          myBar.style.width = scrolled + '%';
+        }
+      }
+    });
+  }
+  updateScrollProgress();
+
+  function addHeadingLinks() {
+    const headings = Array.from(document.querySelectorAll('h2, h3, h4, h5, h6'));
+    for (const heading of headings) {
+      heading.classList.add('group');
+      const link = document.createElement('a');
+      link.className =
+        'heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100';
+      link.href = '#' + heading.id;
+
+      const span = document.createElement('span');
+      span.ariaHidden = 'true';
+      span.innerText = '#';
+      link.appendChild(span);
+      heading.appendChild(link);
+    }
+  }
+  addHeadingLinks();
+
+  function attachCopyButtons() {
+    const copyButtonLabel = 'Copy';
+    const codeBlocks = Array.from(document.querySelectorAll('pre'));
+
+    for (const codeBlock of codeBlocks) {
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'relative';
+
+      const computedStyle = getComputedStyle(codeBlock);
+      const hasFileNameOffset = computedStyle.getPropertyValue('--file-name-offset').trim() !== '';
+
+      const topClass = hasFileNameOffset ? 'top-(--file-name-offset)' : '-top-3';
+
+      const copyButton = document.createElement('button');
+      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.innerHTML = copyButtonLabel;
+      codeBlock.setAttribute('tabindex', '0');
+      codeBlock.appendChild(copyButton);
+
+      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      wrapper.appendChild(codeBlock);
+
+      copyButton.addEventListener('click', async () => {
+        await copyCode(codeBlock, copyButton);
+      });
+    }
+
+    async function copyCode(block, button) {
+      const code = block.querySelector('code');
+      const text = code?.innerText;
+
+      await navigator.clipboard.writeText(text ?? '');
+
+      button.innerText = 'Copied';
+
+      setTimeout(() => {
+        button.innerText = copyButtonLabel;
+      }, 700);
+    }
+  }
+  attachCopyButtons();
+
+  document.addEventListener('astro:after-swap', () =>
+    window.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+  );
+</script>
