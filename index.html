@@ -10,19 +10,19 @@
         window.__theme = { value: theme };
       })();
     </script><!-- Enable Astro View Transitions for all browsers --><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/gdb/assets/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><style>@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}
-</style><link rel="stylesheet" href="/gdb/assets/DefaultLayout.DhpVqJ0t.css"><style>[data-astro-transition-scope="astro-jyu37kgb-1"] { view-transition-name: cosmos-dataset-search-docker-compose-deployment-guide-distributed; }@layer astro { ::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+</style><link rel="stylesheet" href="/gdb/assets/DefaultLayout.DhpVqJ0t.css"><style>[data-astro-transition-scope="astro-jyu37kgb-1"] { view-transition-name: cosmos-dataset-search-docker-compose-deployment-guide-standalone; }@layer astro { ::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-name: astroFadeOut; }::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -46,19 +46,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jyu37kgb-2"] { view-transition-name: cosmos-dataset-search-docker-compose-deployment-guide-standalone; }@layer astro { ::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-jyu37kgb-2"] { view-transition-name: cosmos-dataset-search-docker-compose-deployment-guide-distributed; }@layer astro { ::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
+	animation-name: astroFadeOut; }::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-standalone) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(cosmos-dataset-search-docker-compose-deployment-guide-distributed) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -252,32 +252,7 @@
   <path d="M5 12l14 0" />
   <path d="M13 18l6 -6" />
   <path d="M13 6l6 6" />
-</svg></a></div><ul><li class="my-6"><a href="/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed" class="text-accent inline-block text-lg font-medium decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 data-astro-transition-scope="astro-jyu37kgb-1">Cosmos Dataset Search Docker Compose Deployment Guide (Distributed)</h3></a><p class="my-2 text-sm leading-relaxed line-clamp-3">面向已经有一台 GPU 训练服务器、一台普通应用服务器和一套独立 MinIO 的环境。把 React Web UI 放在应用服务器，把 visual-search API、CE1、Milvus、etcd 都留在 GPU 服务器，视频与 Milvus 对象存储都改用远程 MinIO，本机不再运行 LocalStack。 适用版本： 本仓库 deploy 分支（基于 v1.2.0 API，调整 Docker Compose 配置，新增 React Web UI） 目录 架构与分工 硬件要求 路径约定 阶段 A：GPU 服务器配置 阶段 B：UI 服务器配置 阶段 C：启动服务 阶段 D：</p><div class="flex gap-4"><div class="text-muted-foreground flex items-center gap-x-2" title="2026-12-04 16:48:45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-5 scale-90">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
-  <path d="M16 3v4" />
-  <path d="M8 3v4" />
-  <path d="M4 11h16" />
-  <path d="M7 14h.013" />
-  <path d="M10.01 14h.005" />
-  <path d="M13.01 14h.005" />
-  <path d="M16.015 14h.005" />
-  <path d="M13.015 17h.005" />
-  <path d="M7.01 17h.005" />
-  <path d="M10.01 17h.005" />
-</svg><time class="text-sm">Dec 4, 2026</time></div><ul class="flex items-center flex-wrap gap-3 opacity-80"><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/nvidia/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M5 9l14 0" />
-  <path d="M5 15l14 0" />
-  <path d="M11 4l-4 16" />
-  <path d="M17 4l-4 16" />
-</svg>nvidia</a></li><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/cosmos/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M5 9l14 0" />
-  <path d="M5 15l14 0" />
-  <path d="M11 4l-4 16" />
-  <path d="M17 4l-4 16" />
-</svg>cosmos</a></li></ul></div></li><li class="my-6"><a href="/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidestandalone" class="text-accent inline-block text-lg font-medium decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 data-astro-transition-scope="astro-jyu37kgb-2">Cosmos Dataset Search Docker Compose Deployment Guide (Standalone)</h3></a><p class="my-2 text-sm leading-relaxed line-clamp-3">面向没有 NVIDIA AI Enterprise 订阅、无法访问 NGC / 公网镜像仓库的环境，用本仓库源码在单机上从零部署 Cosmos Dataset Search（CDS）+ React Web UI。 适用版本： 本仓库 deploy 分支（基于 v1.2.0 API，调整 Docker Compose 配置，新增 React Web UI） 目录 硬件要求 路径约定 阶段 A：服务器准备 阶段 B：代码与配置 阶段 C：模型准备 阶段 D：构建镜像 阶段 E：Compose overlay 阶段 F：启动与验收 阶段 G：初始化集合与视频导入 日常运维 硬件要求 项 最低 推荐 CPU 8 核 16 核 内存 32 GB 64 GB GPU NVIDIA Ampere+，16 GB 显存，</p><div class="flex gap-4"><div class="text-muted-foreground flex items-center gap-x-2" title="2026-12-04 16:47:39"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-5 scale-90">
+</svg></a></div><ul><li class="my-6"><a href="/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidestandalone" class="text-accent inline-block text-lg font-medium decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 data-astro-transition-scope="astro-jyu37kgb-1">Cosmos Dataset Search Docker Compose Deployment Guide (Standalone)</h3></a><p class="my-2 text-sm leading-relaxed line-clamp-3">面向没有 NVIDIA AI Enterprise 订阅、无法访问 NGC / 公网镜像仓库的环境，用本仓库源码在单机上从零部署 Cosmos Dataset Search（CDS）+ React Web UI。 适用版本： 本仓库 deploy 分支（基于 v1.2.0 API，调整 Docker Compose 配置，新增 React Web UI） 目录 硬件要求 路径约定 阶段 A：服务器准备 阶段 B：代码与配置 阶段 C：模型准备 阶段 D：构建镜像 阶段 E：Compose overlay 阶段 F：启动与验收 阶段 G：初始化集合与视频导入 日常运维 硬件要求 项 最低 推荐 CPU 8 核 16 核 内存 32 GB 64 GB GPU NVIDIA Ampere+，16 GB 显存，</p><div class="flex gap-4"><div class="text-muted-foreground flex items-center gap-x-2" title="2026-12-04 17:31:27"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-5 scale-90">
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
   <path d="M16 3v4" />
@@ -291,6 +266,31 @@
   <path d="M7.01 17h.005" />
   <path d="M10.01 17h.005" />
 </svg><span class="text-sm">Updated:</span><time class="text-sm">Dec 4, 2026</time></div><ul class="flex items-center flex-wrap gap-3 opacity-80"><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/nvidia/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 9l14 0" />
+  <path d="M5 15l14 0" />
+  <path d="M11 4l-4 16" />
+  <path d="M17 4l-4 16" />
+</svg>nvidia</a></li><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/cosmos/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 9l14 0" />
+  <path d="M5 15l14 0" />
+  <path d="M11 4l-4 16" />
+  <path d="M17 4l-4 16" />
+</svg>cosmos</a></li></ul></div></li><li class="my-6"><a href="/gdb/posts/cosmosdatasetsearchdockercomposedeploymentguidedistributed" class="text-accent inline-block text-lg font-medium decoration-dashed underline-offset-4 hover:underline focus-visible:no-underline focus-visible:underline-offset-0"><h3 data-astro-transition-scope="astro-jyu37kgb-2">Cosmos Dataset Search Docker Compose Deployment Guide (Distributed)</h3></a><p class="my-2 text-sm leading-relaxed line-clamp-3">面向已经有一台 GPU 训练服务器、一台普通应用服务器和一套独立 MinIO 的环境。把 React Web UI 放在应用服务器，把 visual-search API、CE1、Milvus、etcd 都留在 GPU 服务器，视频与 Milvus 对象存储都改用远程 MinIO，本机不再运行 LocalStack。 适用版本： 本仓库 deploy 分支（基于 v1.2.0 API，调整 Docker Compose 配置，新增 React Web UI） 目录 架构与分工 硬件要求 路径约定 阶段 A：GPU 服务器配置 阶段 B：UI 服务器配置 阶段 C：启动服务 阶段 D：</p><div class="flex gap-4"><div class="text-muted-foreground flex items-center gap-x-2" title="2026-12-04 16:48:45"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-5 scale-90">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+  <path d="M16 3v4" />
+  <path d="M8 3v4" />
+  <path d="M4 11h16" />
+  <path d="M7 14h.013" />
+  <path d="M10.01 14h.005" />
+  <path d="M13.01 14h.005" />
+  <path d="M16.015 14h.005" />
+  <path d="M13.015 17h.005" />
+  <path d="M7.01 17h.005" />
+  <path d="M10.01 17h.005" />
+</svg><time class="text-sm">Dec 4, 2026</time></div><ul class="flex items-center flex-wrap gap-3 opacity-80"><li class="group inline-block group-hover:cursor-pointer underline-offset-4"><a href="/gdb/tags/nvidia/" class="flex items-center gap-0.5 group-hover:text-accent relative underline decoration-dashed group-hover:-top-0.5 focus-visible:p-1 focus-visible:no-underline text-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4">
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M5 9l14 0" />
   <path d="M5 15l14 0" />
